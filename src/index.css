@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/*
+  DIRECTION ARTISTIQUE — Maison Lagune
+  Voix      : feutrée, éditoriale, chaleureuse. Peu de couleurs, beaucoup d'air.
+  Idée      : la carte imprimée d'une grande table et le fil de la lagune —
+              un trait ondulé fin qui relie les sections comme une ligne d'eau.
+  Couleurs  : nuit (fond du soir), ivoire (papier de la carte), sable (filets),
+              bordeaux « bissap » (l'hibiscus) comme unique accent.
+  Typo      : Instrument Serif (titres, italique expressive) + Instrument Sans.
+  Mise en page : compositions asymétriques, grandes photos, textes en colonnes étroites.
+
+  Les couleurs sont pilotées par src/config/site.ts (injectées en variables CSS).
+*/
+
+:root {
+  --ink: #151515;
+  --ivory: #f7f3eb;
+  --sand: #d9c7a5;
+  --accent: #702c32;
+  --paper: #ffffff;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ivory: var(--ivory);
+  --color-sand: var(--sand);
+  --color-accent: var(--accent);
+  --color-paper: var(--paper);
+  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory text-ink font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 {
+    @apply font-display font-normal;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--accent); color: var(--ivory); }
+  :focus-visible {
+    outline: 2px solid var(--sand);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-light :focus-visible, .on-light:focus-visible { outline-color: var(--accent); }
+  img { max-width: 100%; }
+  input, select, textarea, button { font: inherit; }
+}
+
+@layer components {
+  .container-lux {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 56px);
+  }
+  .section-pad { padding-block: clamp(88px, 12vw, 168px); }
+  .kicker {
+    @apply font-display italic text-xl leading-none;
+  }
+  .hairline { height: 1px; background: currentColor; opacity: 0.18; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .leader {
+    flex: 1;
+    min-width: 24px;
+    border-bottom: 1px dotted currentColor;
+    opacity: 0.35;
+    transform: translateY(-0.35em);
+  }
+}
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Grain de pellicule animé (fond de l'accueil) */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(4) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-4%, 3%); }
+  50% { transform: translate(3%, -4%); }
+  75% { transform: translate(-2%, -2%); }
+  100% { transform: translate(0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .film-grain { animation: none; }
+}
